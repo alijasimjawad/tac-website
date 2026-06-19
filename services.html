@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Services — TAC Group</title>
+<link rel="stylesheet" href="style.css"/>
+<style>
+/* ── Services page specific ── */
+.services-nav{background:var(--dark2);border-bottom:1px solid var(--gold-border);position:sticky;top:74px;z-index:90;overflow-x:auto}
+.services-nav-inner{max-width:1200px;margin:0 auto;padding:0 5%;display:flex;gap:0}
+.snav-link{flex-shrink:0;padding:16px 20px;font-size:12px;font-weight:700;color:var(--gray);letter-spacing:1px;text-transform:uppercase;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+.snav-link:hover,.snav-link.active{color:var(--gold);border-color:var(--gold)}
+
+/* Service sections */
+.svc-section{padding:88px 5%;border-bottom:1px solid rgba(255,255,255,.04)}
+.svc-section:nth-child(odd){background:var(--dark)}
+.svc-section:nth-child(even){background:var(--dark2)}
+.svc-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.svc-inner.reverse{direction:rtl}
+.svc-inner.reverse>*{direction:ltr}
+.svc-img{position:relative;border-radius:var(--radius-lg);overflow:hidden;height:480px}
+.svc-img img{filter:brightness(.85) saturate(.9)}
+.svc-img-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 50%)}
+.svc-img-badge{position:absolute;bottom:24px;left:24px;background:var(--gold-glass);backdrop-filter:blur(16px);border:1px solid var(--gold-border);padding:12px 18px;border-radius:12px}
+.svc-img-badge .num{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--gold);line-height:1}
+.svc-img-badge .lbl{font-size:11px;color:var(--gray2);text-transform:uppercase;letter-spacing:1.5px;margin-top:3px}
+
+.svc-content{}
+.svc-quote{font-family:'Playfair Display',serif;font-size:21px;font-style:italic;color:var(--gold3);line-height:1.5;margin:16px 0 24px;padding-left:20px;border-left:3px solid var(--gold)}
+.svc-desc{font-size:16px;color:var(--gray2);line-height:1.9;margin-bottom:28px}
+.svc-caps{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+.svc-cap{font-size:12px;font-weight:600;color:var(--gold);background:var(--gold-glass);border:1px solid var(--gold-border);padding:7px 16px;border-radius:8px;letter-spacing:.5px}
+.svc-outcomes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.outcome-card{background:var(--dark3);border:1px solid var(--glass-border);border-radius:var(--radius);padding:16px 18px;transition:border-color .2s}
+.outcome-card:hover{border-color:var(--gold-border)}
+.outcome-card .oc-n{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:var(--gold)}
+.outcome-card .oc-l{font-size:12px;color:var(--gray);margin-top:4px;line-height:1.4}
+
+@media(max-width:900px){
+  .svc-inner{grid-template-columns:1fr;gap:40px}
+  .svc-inner.reverse{direction:ltr}
+  .svc-img{height:280px}
+  .svc-outcomes{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .svc-section{padding:60px 5%}
+  .svc-outcomes{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-mark">TAC</div>
+    <div class="nav-text"><div class="t1">TAC Group</div><div class="t2">Est. 2007 · Baghdad</div></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="partners.html">Partners</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <div class="hamburger" id="ham" onclick="toggleMob()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-nav" id="mob-nav">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html" class="active">Services</a>
+  <a href="projects.html">Projects</a>
+  <a href="partners.html">Partners</a>
+  <a href="contact.html">Contact Us</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-bg"><img src="https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?w=1600&q=80" alt=""/></div>
+  <div class="page-hero-ov"></div>
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>›</span><span>Services</span></div>
+    <h1>What We <em>Deliver</em></h1>
+    <p>Six integrated engineering disciplines — built to handle Iraq's most demanding infrastructure challenges from concept to commissioning.</p>
+  </div>
+</section>
+
+<!-- SERVICES SUB-NAV -->
+<div class="services-nav">
+  <div class="services-nav-inner">
+    <a href="#telecom" class="snav-link">Telecom</a>
+    <a href="#energy" class="snav-link">Energy</a>
+    <a href="#security" class="snav-link">Security</a>
+    <a href="#engineering" class="snav-link">Engineering</a>
+    <a href="#signal" class="snav-link">Signal & Systems</a>
+    <a href="#consultancy" class="snav-link">Consultancy</a>
+  </div>
+</div>
+
+<!-- 1. TELECOM -->
+<section class="svc-section" id="telecom">
+  <div class="svc-inner">
+    <div class="svc-img reveal-l">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80" alt="Telecom tower infrastructure"/>
+      <div class="svc-img-overlay"></div>
+      <div class="svc-img-badge">
+        <div class="num">210+</div>
+        <div class="lbl">LTE Sites Delivered</div>
+      </div>
+    </div>
+    <div class="svc-content reveal-r">
+      <div class="s-tag">01 — Telecommunications</div>
+      <h2 class="s-title">Networks Built to <em class="gold italic">Last</em></h2>
+      <p class="svc-quote">"The backbone that keeps Iraq connected — from 4G rollouts to last-mile fibre."</p>
+      <p class="svc-desc">TAC has been deploying mission-critical telecom infrastructure across Iraq since 2007. As a certified Nokia partner, we manage the full project lifecycle — from site survey and RF planning through civil works, equipment installation, commissioning, and drive testing. Our teams have deployed over 210 LTE base stations for Zain Iraq, achieving a 30% improvement in network coverage across Baghdad and southern governorates.</p>
+      <div class="svc-caps">
+        <span class="svc-cap">LTE / 4G Rollout</span>
+        <span class="svc-cap">Nokia NSD Partner</span>
+        <span class="svc-cap">BTS Installation</span>
+        <span class="svc-cap">RF Planning</span>
+        <span class="svc-cap">Fibre Optic</span>
+        <span class="svc-cap">Drive Testing</span>
+        <span class="svc-cap">O&M Contracts</span>
+        <span class="svc-cap">MW Backhaul</span>
+      </div>
+      <div class="svc-outcomes">
+        <div class="outcome-card">
+          <div class="oc-n">210+</div>
+          <div class="oc-l">LTE base stations commissioned for Zain Iraq</div>
+        </div>
+        <div class="outcome-card">
+          <div class="oc-n">30%</div>
+          <div class="oc-l">Network coverage improvement post-deployment</div>
+        </div>
+        <div class="outcome-card">
+          <div class="oc-n">18+</div>
+          <div class="oc-l">Years of telecom operations in Iraq</div>
+        </div>
+        <div class="outcome-card">
+          <div class="oc-n">Nokia</div>
+          <div class="oc-l">Certified Network Services Delivery partner</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. ENERGY -->
+<section class="svc-section" id="energy">
+  <div class="svc-inner reverse">
+    <div class="svc-img reveal-r">
+      <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=900&q=80" alt="Solar energy installation"/>
+      <div class="svc-img-overlay"></div>
+      <div class="svc-img-badge">
+        <div class="num">90%</div>
+        <div class="lbl">Less Land vs. Ground Mount</div>
+      </div>
+    </div>
+    <div class="svc-content reveal-l">
+      <div class="s-tag">02 — Energy Solutions</div>
+      <h2 class="s-title">Powering Iraq with <em class="gold italic">Solar</em></h2>
+      <p class="svc-quote">"From grid-scale solar farms to off-grid telecom towers — clean energy everywhere it's needed."</p>
+      <p class="svc-desc">Through TAC Energy and our strategic partnership with ThreeSixty Solar (USA), we deploy patented vertical-axis solar tower technology across Iraq. Our solar towers use 90% less land than conventional ground-mount systems and generate power at all sun angles — ideal for Iraq's flat terrain and remote sites. We also provide hybrid diesel-solar systems for telecom towers, significantly cutting OPEX for operators across the country.</p>
+      <div class="svc-caps">
+        <span class="svc-cap">Solar Tower Systems</span>
+        <span class="svc-cap">Grid-Scale PV</span>
+        <span class="svc-cap">Hybrid Power</span>
+        <span class="svc-cap">ThreeSixty Solar Partner</span>
+        <span class="svc-cap">Off-Grid Solutions</span>
+        <span class="svc-cap">Energy Auditing</span>
+        <span class="svc-cap">Battery Storage</span>
+        <span class="svc-cap">OPEX Reduction</span>
+      </div>
+      <div class="svc-outcomes">
+        <div class="outcome-card">
+          <div class="oc-n">90%</div>
+          <div class="oc-l">Land saving vs. conventional ground-mount solar</div>
+        </div>
+        <div class="outcome-card">
+          <div class="oc-n">260+</div>
+          <div class="oc-l">Granted patents held by ThreeSixty Solar technology</div>
+        </div>
+        <div class="outcome-card">
+          <div class="oc-n">¥7B</div>
+          <div class="oc-l">Fellow Energy Group revenue — our PV supply chain</div>
+        </div>
+        <div class="outcome-card">
+          <div class="oc-n">Bloomberg</div>
+          <div class="oc-l">Tier 1 PV supplier for 8 consecutive years</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. SECURITY -->
+<section class="svc-section" id="security">
+  <div class="svc-inner">
+    <div class="svc-img reveal-l">
+      <img src="https://images.unsplash.com/photo-1562813733-b31f71025d54?w=900&q=80" alt="Security surveillance systems"/>
+      <div class="svc-img-overlay"></div>
+      <div class="svc-img-badge">
+        <div class="num">8+</div>
+        <div class="lbl">Years Security Deployments</div>
+      </div>
+    </div>
+    <div class="svc-content reveal-r">
+      <div class="s-tag">03 — Security Systems</div>
+      <h2 class="s-title">Intelligent <em class="gold italic">Protection</em></h2>
+      <p class="svc-quote">"End-to-end security infrastructure — from perimeter surveillance to access control and CCTV command centres."</p>
+      <p class="svc-desc">TAC delivers integrated security and surveillance solutions for critical infrastructure, government facilities, oil fields, and commercial complexes. We design, supply, install, and commission IP-based CCTV networks, access control systems, perimeter intrusion detection, and centralised video management platforms. All systems are tailored to Iraqi environmental conditions and client-specific threat profiles.</p>
+      <div class="svc-caps">
+        <span class="svc-cap">IP CCTV Networks</span>
+        <span class="svc-cap">Access Control</span>
+        <span class="svc-cap">Video Analytics</span>
+        <span class="svc-cap">Perimeter Intrusion</span>
+        <span class="svc-cap">Command Centres</span>
+        <span class="svc-cap">Biometric Systems</span>
+        <span class="svc-cap">Night Vision</span>
+        <span class="svc-cap">Remote Monitoring</span>
+      </div>
+      <div class="svc-outcomes">
+        <div class="outcome-card">
+          <div class="oc-n">24/7</div>
+          <div class="oc-l">Monitoring and incident response capability</div>
+        </div>
+        <div class="outcome-card">
+          <div class="oc-n">IP68</div>
+          <div class="oc-l">Rated equipment for extreme Iraqi conditions</div>
+        </div>
+        <div class="outcome-card">
+          <div class="oc-n">Gov+</div>
+          <div class="oc-l">Government & critical infrastructure clients served</div>
+        </div>
+        <div class="outcome-card">
+          <div class="oc-n">Full</div>
+          <div class="oc-l">Design-supply-install-commission turnkey delivery</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. ENGINEERING -->
+<section class="svc-section" id="engineering">
+  <div class="svc-inner reverse">
+    <div class="svc-img reveal-r">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80" alt="Civil and mechanical engineering"/>
+      <div class="svc-img-overlay"></div>
+      <div class="svc-img-badge">
+        <div class="num">6+</div>
+        <div class="lbl">Subsidiaries & Divisions</div>
+      </div>
+    </div>
+    <div class="svc-content reveal-l">
+      <div class="s-tag">04 — Civil & Mechanical Engineering</div>
+      <h2 class="s-title">Built to <em class="gold italic">Endure</em></h2>
+      <p class="svc-quote">"From tower foundations to oil field civil works — heavy engineering executed to international standards."</p>
+      <p class="svc-desc">TAC's civil and mechanical engineering teams execute complex construction projects across telecom, oil & gas, and commercial sectors. Our scope includes BTS tower foundations, equipment shelters, access roads, generator installations, and turnkey civil works for industrial facilities. We have delivered civil infrastructure at Halfaya Oil Field in Amara under CNPC — one of Iraq's largest oil development projects.</p>
+      <div class="svc-caps">
+        <span class="svc-cap">Tower Foundations</span>
+        <span class="svc-cap">Oil Field Civil Works</span>
+        <span class="svc-cap">Equipment Shelters</span>
+        <span class="svc-cap">Steel Structures</span>
+        <span class="svc-cap">Generator Rooms</span>
+        <span class="svc-cap">Site Preparation</span>
+        <span class="svc-cap">Industrial Facilities</span>
+        <span class="svc-cap">Project Management</span>
+      </div>
+      <div class="svc-outcomes">
+        <div class="outcome-card">
+          <div class="oc-n">CNPC</div>
+          <div class="oc-l">Civil works at Halfaya Oil Field, Amara governorate</div>
+        </div>
+        <div class="outcome-card">
+          <div class="oc-n">ISO</div>
+          <div class="oc-l">9001 · 14001 · 45001 certified quality management</div>
+        </div>
+        <div class="outcome-card">
+          <div class="oc-n">2011</div>
+          <div class="oc-l">First major oil field engineering contract awarded</div>
+        </div>
+        <div class="outcome-card">
+          <div class="oc-n">Multi</div>
+          <div class="oc-l">Governorate delivery capability across Iraq</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. SIGNAL & SYSTEMS -->
+<section class="svc-section" id="signal">
+  <div class="svc-inner">
+    <div class="svc-img reveal-l">
+      <img src="https://images.unsplash.com/photo-1581090464777-f3220bbe1b8b?w=900&q=80" alt="Signal and systems technology"/>
+      <div class="svc-img-overlay"></div>
+      <div class="svc-img-badge">
+        <div class="num">3×</div>
+        <div class="lbl">Faster Network Recovery</div>
+      </div>
+    </div>
+    <div class="svc-content reveal-r">
+      <div class="s-tag">05 — Signal & Systems</div>
+      <h2 class="s-title">Precision <em class="gold italic">Connectivity</em></h2>
+      <p class="svc-quote">"Structured cabling, indoor coverage, and smart building systems — the nervous system of modern facilities."</p>
+      <p class="svc-desc">TAC's signal and systems division provides comprehensive low-voltage infrastructure services including structured cabling, indoor distributed antenna systems (DAS), public address systems, building management systems (BMS), and fire alarm networks. We deliver complete fit-outs for commercial towers, government buildings, hotels, and industrial complexes — ensuring seamless connectivity from basement to rooftop.</p>
+      <div class="svc-caps">
+        <span class="svc-cap">Structured Cabling</span>
+        <span class="svc-cap">DAS / In-Building</span>
+        <span class="svc-cap">Fire Alarm Systems</span>
+        <span class="svc-cap">Public Address</span>
+        <span class="svc-cap">BMS Integration</span>
+        <span class="svc-cap">Data Centres</span>
+        <span class="svc-cap">AV Systems</span>
+        <span class="svc-cap">Smart Buildings</span>
+      </div>
+      <div class="svc-outcomes">
+        <div class="outcome-card">
+          <div class="oc-n">Cat6A</div>
+          <div class="oc-l">10GbE structured cabling installations</div>
+        </div>
+        <div class="outcome-card">
+          <div class="oc-n">DAS</div>
+          <div class="oc-l">Indoor coverage for large-venue deployments</div>
+        </div>
+        <div class="outcome-card">
+          <div class="oc-n">NFPA</div>
+          <div class="oc-l">Fire alarm systems compliant with international codes</div>
+        </div>
+        <div class="outcome-card">
+          <div class="oc-n">Full</div>
+          <div class="oc-l">Low-voltage turnkey fit-out capability</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CONSULTANCY -->
+<section class="svc-section" id="consultancy">
+  <div class="svc-inner reverse">
+    <div class="svc-img reveal-r">
+      <img src="https://images.unsplash.com/photo-1553484771-371a605b060b?w=900&q=80" alt="Business consultancy and planning"/>
+      <div class="svc-img-overlay"></div>
+      <div class="svc-img-badge">
+        <div class="num">17yr</div>
+        <div class="lbl">Iraq Market Expertise</div>
+      </div>
+    </div>
+    <div class="svc-content reveal-l">
+      <div class="s-tag">06 — Business Consultancy</div>
+      <h2 class="s-title">Strategy Built on <em class="gold italic">Experience</em></h2>
+      <p class="svc-quote">"17 years navigating Iraq's regulatory, commercial, and operational landscape — your fastest path to market entry."</p>
+      <p class="svc-desc">TAC's consultancy arm helps international companies enter and grow within the Iraqi market. We provide market entry strategy, regulatory compliance guidance, local partnership structuring, vendor qualification support, and project feasibility studies. Our leadership team has direct relationships with Iraq's key operators, oil companies, government ministries, and international contractors — providing clients with ground-level intelligence that no desk report can offer.</p>
+      <div class="svc-caps">
+        <span class="svc-cap">Market Entry Strategy</span>
+        <span class="svc-cap">Regulatory Compliance</span>
+        <span class="svc-cap">Feasibility Studies</span>
+        <span class="svc-cap">Vendor Qualification</span>
+        <span class="svc-cap">JV Structuring</span>
+        <span class="svc-cap">Tender Support</span>
+        <span class="svc-cap">Local Partnerships</span>
+        <span class="svc-cap">Risk Assessment</span>
+      </div>
+      <div class="svc-outcomes">
+        <div class="outcome-card">
+          <div class="oc-n">17+</div>
+          <div class="oc-l">Years of deep Iraq market intelligence</div>
+        </div>
+        <div class="outcome-card">
+          <div class="oc-n">Multi</div>
+          <div class="oc-l">Sector coverage: telecom, energy, oil & gas, gov</div>
+        </div>
+        <div class="outcome-card">
+          <div class="oc-n">C-Suite</div>
+          <div class="oc-l">Direct access to operator and ministry decision-makers</div>
+        </div>
+        <div class="outcome-card">
+          <div class="oc-n">End-to-End</div>
+          <div class="oc-l">From market study through contract execution</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="cta-banner-inner reveal">
+    <div class="s-tag" style="justify-content:center">Start a Project</div>
+    <h2>Ready to Build<br><em class="italic gold">Something Significant?</em></h2>
+    <p>Tell us about your infrastructure challenge. Our team responds within 24 hours.</p>
+    <div class="cta-btns">
+      <a href="contact.html" class="btn-gold">Request a Proposal ↗</a>
+      <a href="projects.html" class="btn-ghost">See Our Projects</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="f-logo-wrap">
+        <div class="f-logo">
+          <div class="f-mark">TAC</div>
+          <div class="f-text"><div class="t1">TAC Group</div><div class="t2">Est. 2007</div></div>
+        </div>
+        <p class="f-tagline">Iraq's leading infrastructure group — telecom, energy, security, and engineering.</p>
+        <div class="f-iso">
+          <span class="iso-p">ISO 9001</span>
+          <span class="iso-p">ISO 14001</span>
+          <span class="iso-p">ISO 45001</span>
+        </div>
+      </div>
+      <div class="f-cols">
+        <div class="f-col">
+          <h5>Company</h5>
+          <a href="about.html">About TAC</a>
+          <a href="projects.html">Projects</a>
+          <a href="partners.html">Partners</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="f-col">
+          <h5>Services</h5>
+          <a href="services.html#telecom">Telecommunications</a>
+          <a href="services.html#energy">Energy Solutions</a>
+          <a href="services.html#security">Security Systems</a>
+          <a href="services.html#engineering">Civil Engineering</a>
+          <a href="services.html#signal">Signal & Systems</a>
+          <a href="services.html#consultancy">Consultancy</a>
+        </div>
+        <div class="f-col">
+          <h5>Contact</h5>
+          <p>Baghdad, Iraq — Karrada</p>
+          <a href="tel:+9647809190299">+964 780 919 0299</a>
+          <a href="mailto:ammar.alsaedi@tac-telecom.net">ammar.alsaedi@tac-telecom.net</a>
+          <a href="mailto:aqeel.n@tac-telecom.net">aqeel.n@tac-telecom.net</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Tareeq Al-Ahmadi Group. All rights reserved.</p>
+      <p>Baghdad · Basra · Amara · Iraq</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<button id="wa-btn" onclick="window.open('https://wa.me/9647809190299','_blank')" title="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</button>
+
+<script>
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40);
+  document.querySelectorAll('.snav-link').forEach(l=>{
+    const t=document.querySelector(l.getAttribute('href'));
+    if(t){const r=t.getBoundingClientRect();l.classList.toggle('active',r.top<=160&&r.bottom>160)}
+  });
+});
+function toggleMob(){
+  const m=document.getElementById('mob-nav');
+  m.style.display=m.style.display==='flex'?'none':'flex';
+}
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

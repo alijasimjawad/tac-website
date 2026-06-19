@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Partners — TAC Group</title>
+<link rel="stylesheet" href="style.css"/>
+<style>
+/* ── Partners page specific ── */
+
+/* Partner intro */
+.partner-intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+
+/* Tech vendor logos wall */
+.logo-wall{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.04);border-radius:var(--radius-lg);overflow:hidden}
+.logo-cell{background:var(--dark3);padding:32px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:background .2s;cursor:default;min-height:140px}
+.logo-cell:hover{background:var(--gold-glass)}
+.logo-cell .lc-name{font-size:15px;font-weight:800;color:var(--white);margin-bottom:6px}
+.logo-cell .lc-cat{font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px}
+.logo-cell .lc-desc{font-size:12px;color:var(--gray);line-height:1.4}
+
+/* JV cards */
+.jv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.jv-card{background:var(--dark3);border:1px solid var(--glass-border);border-radius:var(--radius-lg);padding:28px 24px;transition:all .3s;position:relative;overflow:hidden}
+.jv-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.jv-card:hover{border-color:var(--gold-border);transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.jv-card:hover::before{transform:scaleX(1)}
+.jv-flag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:var(--gold);background:var(--gold-glass);border:1px solid var(--gold-border);padding:5px 13px;border-radius:7px;margin-bottom:16px;text-transform:uppercase;letter-spacing:1px}
+.jv-card h3{font-size:17px;font-weight:800;color:var(--white);margin-bottom:8px}
+.jv-card .jv-partner{font-size:12px;font-weight:700;color:var(--gold);margin-bottom:12px}
+.jv-card p{font-size:13px;color:var(--gray);line-height:1.65}
+.jv-stats{display:flex;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.06)}
+.jv-stat-item{text-align:center}
+.jv-stat-item .jsn{font-family:'Playfair Display',serif;font-size:18px;font-weight:900;color:var(--gold)}
+.jv-stat-item .jsl{font-size:10px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+
+/* Client list */
+.client-list-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.client-item{background:var(--dark3);border:1px solid var(--glass-border);border-radius:var(--radius);padding:18px 20px;display:flex;align-items:center;gap:14px;transition:all .2s}
+.client-item:hover{border-color:var(--gold-border);background:var(--gold-glass)}
+.client-dot{width:36px;height:36px;border-radius:9px;background:var(--gold-glass);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.client-info h4{font-size:14px;font-weight:700;color:var(--white)}
+.client-info p{font-size:12px;color:var(--gray);margin-top:2px}
+
+@media(max-width:1100px){.logo-wall{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){
+  .partner-intro-grid{grid-template-columns:1fr}
+  .logo-wall{grid-template-columns:repeat(2,1fr)}
+  .jv-grid{grid-template-columns:repeat(2,1fr)}
+  .client-list-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .logo-wall{grid-template-columns:1fr 1fr}
+  .jv-grid{grid-template-columns:1fr}
+  .client-list-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-mark">TAC</div>
+    <div class="nav-text"><div class="t1">TAC Group</div><div class="t2">Est. 2007 · Baghdad</div></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="partners.html" class="active">Partners</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <div class="hamburger" id="ham" onclick="toggleMob()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-nav" id="mob-nav">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="projects.html">Projects</a>
+  <a href="partners.html" class="active">Partners</a>
+  <a href="contact.html">Contact Us</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-bg"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1600&q=80" alt=""/></div>
+  <div class="page-hero-ov"></div>
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>›</span><span>Partners</span></div>
+    <h1>World-Class <em>Partners.</em><br>Iraq-Ready <em>Delivery.</em></h1>
+    <p>From Nokia to ThreeSixty Solar — TAC's partner ecosystem brings global technology to Iraq's infrastructure market.</p>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section style="background:var(--dark)">
+  <div class="wrap">
+    <div class="partner-intro-grid">
+      <div class="reveal-l">
+        <div class="s-tag">Our Ecosystem</div>
+        <h2 class="s-title">The Network Behind <em class="gold italic">TAC</em></h2>
+        <p style="font-size:16px;color:var(--gray2);line-height:1.9;margin-bottom:20px">TAC's strength lies not just in our own capabilities, but in the international partners we represent and work alongside. Over 17 years, we have carefully selected technology vendors, joint venture partners, and industry clients who share our commitment to delivery excellence.</p>
+        <p style="font-size:16px;color:var(--gray2);line-height:1.9;margin-bottom:28px">Our partner network spans telecommunications equipment, renewable energy technology, engineering standards, and market intelligence — giving TAC clients access to the best global solutions, delivered locally.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="contact.html" class="btn-gold">Become a Partner ↗</a>
+          <a href="projects.html" class="btn-ghost">See Joint Projects</a>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="reveal-r">
+        <div style="background:var(--dark3);border:1px solid var(--gold-border);border-radius:var(--radius-lg);padding:28px 24px;text-align:center">
+          <div style="font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:var(--gold)">8+</div>
+          <div style="font-size:12px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-top:6px">Technology Partners</div>
+        </div>
+        <div style="background:var(--dark3);border:1px solid var(--gold-border);border-radius:var(--radius-lg);padding:28px 24px;text-align:center">
+          <div style="font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:var(--gold)">6+</div>
+          <div style="font-size:12px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-top:6px">Joint Ventures</div>
+        </div>
+        <div style="background:var(--dark3);border:1px solid var(--gold-border);border-radius:var(--radius-lg);padding:28px 24px;text-align:center">
+          <div style="font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:var(--gold)">37</div>
+          <div style="font-size:12px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-top:6px">Countries (Fellow Energy)</div>
+        </div>
+        <div style="background:var(--dark3);border:1px solid var(--gold-border);border-radius:var(--radius-lg);padding:28px 24px;text-align:center">
+          <div style="font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:var(--gold)">¥7B</div>
+          <div style="font-size:12px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-top:6px">Partner Revenue</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY PARTNERS LOGO WALL -->
+<section style="background:var(--dark2)">
+  <div class="wrap">
+    <div class="s-tag center" style="justify-content:center">Technology Partners</div>
+    <h2 class="s-title center" style="text-align:center">Industry <em class="gold italic">Leaders</em> We Represent</h2>
+    <p class="s-sub center" style="margin:0 auto 48px">Our technology partners set the global standard in their respective fields — and TAC delivers their solutions across Iraq.</p>
+    <div class="logo-wall reveal">
+      <div class="logo-cell">
+        <div class="lc-cat">Telecom</div>
+        <div class="lc-name">Nokia</div>
+        <div class="lc-desc">Certified NSD Partner — LTE RAN, core networks, and managed services</div>
+      </div>
+      <div class="logo-cell">
+        <div class="lc-cat">Solar Energy</div>
+        <div class="lc-name">ThreeSixty Solar</div>
+        <div class="lc-desc">USA — Patented vertical-axis solar tower technology (260+ patents)</div>
+      </div>
+      <div class="logo-cell">
+        <div class="lc-cat">PV Supply</div>
+        <div class="lc-name">Fellow Energy Group</div>
+        <div class="lc-desc">Fortune 500 (Turkey) — Bloomberg Tier 1 PV × 8 years, ¥7B revenue</div>
+      </div>
+      <div class="logo-cell">
+        <div class="lc-cat">Oil & Gas</div>
+        <div class="lc-name">CNPC</div>
+        <div class="lc-desc">China National Petroleum — Halfaya Oil Field civil infrastructure client</div>
+      </div>
+      <div class="logo-cell">
+        <div class="lc-cat">Telecom Operator</div>
+        <div class="lc-name">Zain Iraq</div>
+        <div class="lc-desc">Iraq's leading mobile operator — 210+ LTE sites deployed under contract</div>
+      </div>
+      <div class="logo-cell">
+        <div class="lc-cat">Network</div>
+        <div class="lc-name">Asiacell</div>
+        <div class="lc-desc">Iraqi mobile operator — telecom infrastructure services partner</div>
+      </div>
+      <div class="logo-cell">
+        <div class="lc-cat">Network</div>
+        <div class="lc-name">Korek Telecom</div>
+        <div class="lc-desc">Northern Iraq operator — network deployment and maintenance</div>
+      </div>
+      <div class="logo-cell">
+        <div class="lc-cat">Standards</div>
+        <div class="lc-name">ISO / IEC</div>
+        <div class="lc-desc">ISO 9001 · 14001 · 45001 certified operations across all TAC divisions</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOINT VENTURES -->
+<section style="background:var(--dark)">
+  <div class="wrap">
+    <div class="s-tag center" style="justify-content:center">Joint Ventures</div>
+    <h2 class="s-title center" style="text-align:center">Strategic <em class="gold italic">Alliances</em></h2>
+    <p class="s-sub center" style="margin:0 auto 48px">TAC has structured formal joint ventures to combine local execution capability with international technology and funding — creating entities purpose-built for Iraq's infrastructure market.</p>
+    <div class="jv-grid">
+
+      <div class="jv-card reveal">
+        <div class="jv-flag">🇮🇶 · 🇨🇳 JV</div>
+        <h3>TAC–CNPC Civil Infrastructure</h3>
+        <div class="jv-partner">Partner: China National Petroleum Corporation</div>
+        <p>Joint venture for civil and mechanical engineering works on CNPC's Iraqi oil field operations. Combining TAC's local execution capability with CNPC's engineering standards and project scale.</p>
+        <div class="jv-stats">
+          <div class="jv-stat-item"><div class="jsn">2011</div><div class="jsl">Established</div></div>
+          <div class="jv-stat-item"><div class="jsn">Amara</div><div class="jsl">Geography</div></div>
+          <div class="jv-stat-item"><div class="jsn">Civil</div><div class="jsl">Sector</div></div>
+        </div>
+      </div>
+
+      <div class="jv-card reveal">
+        <div class="jv-flag">🇮🇶 · 🇺🇸 JV</div>
+        <h3>TAC Energy × ThreeSixty Solar</h3>
+        <div class="jv-partner">Partner: ThreeSixty Solar (USA)</div>
+        <p>Exclusive deployment partnership for ThreeSixty Solar's patented vertical-axis solar tower technology across Iraq and the MENA region. TAC serves as the in-market engineering and installation partner.</p>
+        <div class="jv-stats">
+          <div class="jv-stat-item"><div class="jsn">2022</div><div class="jsl">Established</div></div>
+          <div class="jv-stat-item"><div class="jsn">260+</div><div class="jsl">Patents</div></div>
+          <div class="jv-stat-item"><div class="jsn">Solar</div><div class="jsl">Sector</div></div>
+        </div>
+      </div>
+
+      <div class="jv-card reveal">
+        <div class="jv-flag">🇮🇶 · 🇹🇷 JV</div>
+        <h3>TAC × Fellow Energy Group</h3>
+        <div class="jv-partner">Partner: Fellow Energy Group (Turkey)</div>
+        <p>Supply chain partnership with one of the world's largest PV manufacturers. Fellow Energy's Fortune 500 scale and Bloomberg Tier 1 status ensures TAC clients receive world-class solar equipment at competitive pricing.</p>
+        <div class="jv-stats">
+          <div class="jv-stat-item"><div class="jsn">¥7B</div><div class="jsl">Revenue</div></div>
+          <div class="jv-stat-item"><div class="jsn">37</div><div class="jsl">Countries</div></div>
+          <div class="jv-stat-item"><div class="jsn">PV</div><div class="jsl">Sector</div></div>
+        </div>
+      </div>
+
+      <div class="jv-card reveal">
+        <div class="jv-flag">🇮🇶 · Nokia JV</div>
+        <h3>TAC × Nokia — NSD Partnership</h3>
+        <div class="jv-partner">Partner: Nokia Corporation</div>
+        <p>Certified Nokia Network Services Delivery (NSD) partner for Iraq. This accreditation enables TAC to manage Nokia RAN equipment deployment, integration, and O&M services on behalf of Iraqi mobile operators.</p>
+        <div class="jv-stats">
+          <div class="jv-stat-item"><div class="jsn">2014</div><div class="jsl">Certified</div></div>
+          <div class="jv-stat-item"><div class="jsn">210+</div><div class="jsl">Sites Done</div></div>
+          <div class="jv-stat-item"><div class="jsn">LTE</div><div class="jsl">Technology</div></div>
+        </div>
+      </div>
+
+      <div class="jv-card reveal">
+        <div class="jv-flag">🇮🇶 Local JV</div>
+        <h3>TAC Security Alliance</h3>
+        <div class="jv-partner">Partner: Regional Security Integrators</div>
+        <p>Joint venture with Iraqi and regional security technology integrators to deliver end-to-end surveillance, access control, and command centre solutions across government, oil & gas, and commercial sectors.</p>
+        <div class="jv-stats">
+          <div class="jv-stat-item"><div class="jsn">24/7</div><div class="jsl">Monitoring</div></div>
+          <div class="jv-stat-item"><div class="jsn">Gov+</div><div class="jsl">Clients</div></div>
+          <div class="jv-stat-item"><div class="jsn">Security</div><div class="jsl">Sector</div></div>
+        </div>
+      </div>
+
+      <div class="jv-card reveal">
+        <div class="jv-flag">🇮🇶 · Intl JV</div>
+        <h3>TAC Market Entry Consulting</h3>
+        <div class="jv-partner">Partner: International Contractors</div>
+        <p>Structured consulting partnerships with international engineering and technology firms seeking to enter the Iraqi market. TAC provides regulatory guidance, local representation, and full in-market project execution support.</p>
+        <div class="jv-stats">
+          <div class="jv-stat-item"><div class="jsn">17yr</div><div class="jsl">Market Intel</div></div>
+          <div class="jv-stat-item"><div class="jsn">Multi</div><div class="jsl">Sectors</div></div>
+          <div class="jv-stat-item"><div class="jsn">Consulting</div><div class="jsl">Sector</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CLIENT LIST -->
+<section style="background:var(--dark2)">
+  <div class="wrap">
+    <div class="s-tag center" style="justify-content:center">Our Clients</div>
+    <h2 class="s-title center" style="text-align:center">Who We <em class="gold italic">Serve</em></h2>
+    <p class="s-sub center" style="margin:0 auto 48px">TAC's client base spans Iraq's largest telecom operators, oil companies, government bodies, and international contractors.</p>
+    <div class="client-list-grid">
+      <div class="client-item reveal">
+        <div class="client-dot">📡</div>
+        <div class="client-info"><h4>Zain Iraq</h4><p>Mobile Operator — LTE Rollout Partner</p></div>
+      </div>
+      <div class="client-item reveal">
+        <div class="client-dot">📡</div>
+        <div class="client-info"><h4>Asiacell</h4><p>Mobile Operator — Network Services</p></div>
+      </div>
+      <div class="client-item reveal">
+        <div class="client-dot">📡</div>
+        <div class="client-info"><h4>Korek Telecom</h4><p>Mobile Operator — Northern Iraq</p></div>
+      </div>
+      <div class="client-item reveal">
+        <div class="client-dot">🛢️</div>
+        <div class="client-info"><h4>CNPC / Halfaya</h4><p>Oil & Gas — Civil Engineering</p></div>
+      </div>
+      <div class="client-item reveal">
+        <div class="client-dot">🏛️</div>
+        <div class="client-info"><h4>Iraqi Government Bodies</h4><p>Ministries — Infrastructure & Security</p></div>
+      </div>
+      <div class="client-item reveal">
+        <div class="client-dot">🏗️</div>
+        <div class="client-info"><h4>International Contractors</h4><p>EPC Companies — Iraq Market Entry</p></div>
+      </div>
+      <div class="client-item reveal">
+        <div class="client-dot">🏢</div>
+        <div class="client-info"><h4>Commercial Developers</h4><p>Towers & Complexes — Low Voltage Systems</p></div>
+      </div>
+      <div class="client-item reveal">
+        <div class="client-dot">⚡</div>
+        <div class="client-info"><h4>Energy Operators</h4><p>Industrial Sites — Solar & Hybrid Power</p></div>
+      </div>
+      <div class="client-item reveal">
+        <div class="client-dot">🔒</div>
+        <div class="client-info"><h4>Security-Critical Facilities</h4><p>Oil Fields, Gov Buildings — CCTV & Access</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="tick-item">Nokia NSD Partner</span>
+    <span class="tick-item">ThreeSixty Solar</span>
+    <span class="tick-item">Fellow Energy Group</span>
+    <span class="tick-item">CNPC · Halfaya</span>
+    <span class="tick-item">Zain Iraq</span>
+    <span class="tick-item">Asiacell</span>
+    <span class="tick-item">Korek Telecom</span>
+    <span class="tick-item">Fortune 500 Partner</span>
+    <span class="tick-item">Bloomberg Tier 1 PV</span>
+    <span class="tick-item">ISO 9001 · 14001 · 45001</span>
+    <span class="tick-item">Nokia NSD Partner</span>
+    <span class="tick-item">ThreeSixty Solar</span>
+    <span class="tick-item">Fellow Energy Group</span>
+    <span class="tick-item">CNPC · Halfaya</span>
+    <span class="tick-item">Zain Iraq</span>
+    <span class="tick-item">Asiacell</span>
+    <span class="tick-item">Korek Telecom</span>
+    <span class="tick-item">Fortune 500 Partner</span>
+    <span class="tick-item">Bloomberg Tier 1 PV</span>
+    <span class="tick-item">ISO 9001 · 14001 · 45001</span>
+  </div>
+</div>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="cta-banner-inner reveal">
+    <div class="s-tag" style="justify-content:center">Partner With TAC</div>
+    <h2>Bring Your Technology <em class="italic gold">to Iraq</em></h2>
+    <p>We're always looking for world-class technology partners who want local execution capability in Iraq. Let's talk.</p>
+    <div class="cta-btns">
+      <a href="contact.html" class="btn-gold">Start a Conversation ↗</a>
+      <a href="about.html" class="btn-ghost">About TAC</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="f-logo-wrap">
+        <div class="f-logo">
+          <div class="f-mark">TAC</div>
+          <div class="f-text"><div class="t1">TAC Group</div><div class="t2">Est. 2007</div></div>
+        </div>
+        <p class="f-tagline">Iraq's leading infrastructure group — telecom, energy, security, and engineering.</p>
+        <div class="f-iso">
+          <span class="iso-p">ISO 9001</span>
+          <span class="iso-p">ISO 14001</span>
+          <span class="iso-p">ISO 45001</span>
+        </div>
+      </div>
+      <div class="f-cols">
+        <div class="f-col">
+          <h5>Company</h5>
+          <a href="about.html">About TAC</a>
+          <a href="projects.html">Projects</a>
+          <a href="partners.html">Partners</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="f-col">
+          <h5>Services</h5>
+          <a href="services.html#telecom">Telecommunications</a>
+          <a href="services.html#energy">Energy Solutions</a>
+          <a href="services.html#security">Security Systems</a>
+          <a href="services.html#engineering">Civil Engineering</a>
+          <a href="services.html#signal">Signal & Systems</a>
+          <a href="services.html#consultancy">Consultancy</a>
+        </div>
+        <div class="f-col">
+          <h5>Contact</h5>
+          <p>Baghdad, Iraq — Karrada</p>
+          <a href="tel:+9647809190299">+964 780 919 0299</a>
+          <a href="mailto:ammar.alsaedi@tac-telecom.net">ammar.alsaedi@tac-telecom.net</a>
+          <a href="mailto:aqeel.n@tac-telecom.net">aqeel.n@tac-telecom.net</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Tareeq Al-Ahmadi Group. All rights reserved.</p>
+      <p>Baghdad · Basra · Amara · Iraq</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<button id="wa-btn" onclick="window.open('https://wa.me/9647809190299','_blank')" title="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</button>
+
+<script>
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40);
+});
+function toggleMob(){
+  const m=document.getElementById('mob-nav');
+  m.style.display=m.style.display==='flex'?'none':'flex';
+}
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

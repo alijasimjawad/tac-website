@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>About — TAC Group</title>
+<link rel="stylesheet" href="style.css"/>
+<style>
+/* ── About page specific ── */
+
+/* Story section */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.story-img{position:relative;border-radius:var(--radius-lg);overflow:hidden;height:520px}
+.story-img img{filter:brightness(.8) saturate(.9)}
+.story-img-ov{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,.3),rgba(201,168,76,.08))}
+.story-floater{position:absolute;bottom:28px;left:28px;background:rgba(0,0,0,.85);backdrop-filter:blur(16px);border:1px solid var(--gold-border);padding:20px 24px;border-radius:14px}
+.story-floater .sf-n{font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:var(--gold)}
+.story-floater .sf-l{font-size:12px;color:var(--gray2);text-transform:uppercase;letter-spacing:1.5px;margin-top:4px}
+.story-content{}
+.story-lead{font-size:19px;color:var(--gold3);font-style:italic;line-height:1.7;margin-bottom:24px;padding-left:20px;border-left:3px solid var(--gold)}
+.story-body p{font-size:16px;color:var(--gray2);line-height:1.9;margin-bottom:18px}
+.story-pillars{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}
+.pillar{background:var(--dark3);border:1px solid var(--glass-border);border-radius:var(--radius);padding:18px 20px;transition:border-color .2s}
+.pillar:hover{border-color:var(--gold-border)}
+.pillar .pi{font-size:24px;margin-bottom:8px}
+.pillar h4{font-size:14px;font-weight:700;color:var(--white);margin-bottom:6px}
+.pillar p{font-size:13px;color:var(--gray);line-height:1.5;margin:0}
+
+/* Timeline */
+.timeline-wrap{position:relative;padding:0 0 0 48px}
+.timeline-wrap::before{content:'';position:absolute;left:16px;top:8px;bottom:8px;width:1px;background:linear-gradient(to bottom,var(--gold),var(--gold-border),transparent)}
+.tl-item{position:relative;margin-bottom:44px}
+.tl-item:last-child{margin-bottom:0}
+.tl-dot{position:absolute;left:-40px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(201,168,76,0.18);flex-shrink:0}
+.tl-year{font-size:11px;font-weight:800;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.tl-title{font-size:17px;font-weight:700;color:var(--white);margin-bottom:6px}
+.tl-desc{font-size:14px;color:var(--gray);line-height:1.6}
+
+/* Values grid */
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.val-card{background:var(--dark3);border:1px solid var(--glass-border);border-radius:var(--radius-lg);padding:32px 28px;transition:all .3s}
+.val-card:hover{border-color:var(--gold-border);transform:translateY(-4px)}
+.val-icon{width:52px;height:52px;border-radius:13px;background:var(--gold-glass);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:18px}
+.val-card h3{font-size:17px;font-weight:800;color:var(--white);margin-bottom:10px}
+.val-card p{font-size:14px;color:var(--gray);line-height:1.7}
+
+/* Team cards */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.team-card{background:var(--dark3);border:1px solid var(--glass-border);border-radius:var(--radius-lg);overflow:hidden;transition:all .3s}
+.team-card:hover{border-color:var(--gold-border);transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.team-photo{height:220px;position:relative;overflow:hidden;background:var(--dark4)}
+.team-photo img{filter:grayscale(20%) brightness(.9)}
+.team-photo-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6) 0%,transparent 50%)}
+.team-info{padding:22px 20px}
+.team-info h3{font-size:16px;font-weight:800;color:var(--white);margin-bottom:4px}
+.team-info .role{font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.team-info .bio{font-size:13px;color:var(--gray);line-height:1.6;margin-bottom:16px}
+.team-contacts{display:flex;flex-direction:column;gap:6px}
+.tc{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--gray2);transition:color .2s}
+.tc:hover{color:var(--gold)}
+.tc svg{width:13px;height:13px;fill:currentColor;flex-shrink:0;color:var(--gold)}
+
+/* ISO / certs */
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cert-card{background:var(--dark3);border:1px solid var(--gold-border);border-radius:var(--radius-lg);padding:32px 28px;text-align:center;transition:all .3s}
+.cert-card:hover{background:var(--gold-glass);transform:translateY(-4px)}
+.cert-emblem{width:64px;height:64px;border-radius:50%;background:var(--gold-glass);border:2px solid var(--gold-border);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-family:'Playfair Display',serif;font-size:14px;font-weight:900;color:var(--gold);box-shadow:0 0 24px rgba(201,168,76,0.18)}
+.cert-card h3{font-size:18px;font-weight:900;color:var(--gold);margin-bottom:8px}
+.cert-card p{font-size:13px;color:var(--gray);line-height:1.6}
+
+@media(max-width:1100px){.team-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){
+  .story-grid{grid-template-columns:1fr;gap:40px}
+  .story-img{height:280px}
+  .values-grid{grid-template-columns:1fr 1fr}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .cert-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .story-pillars{grid-template-columns:1fr}
+  .values-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr}
+  .cert-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-mark">TAC</div>
+    <div class="nav-text"><div class="t1">TAC Group</div><div class="t2">Est. 2007 · Baghdad</div></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="partners.html">Partners</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <div class="hamburger" id="ham" onclick="toggleMob()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-nav" id="mob-nav">
+  <a href="index.html">Home</a>
+  <a href="about.html" class="active">About</a>
+  <a href="services.html">Services</a>
+  <a href="projects.html">Projects</a>
+  <a href="partners.html">Partners</a>
+  <a href="contact.html">Contact Us</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-bg"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&q=80" alt=""/></div>
+  <div class="page-hero-ov"></div>
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>›</span><span>About</span></div>
+    <h1>Built on <em>Trust.</em><br>Driven by <em>Results.</em></h1>
+    <p>Since 2007, TAC Group has been the infrastructure partner Iraq's largest operators and oil companies rely on.</p>
+  </div>
+</section>
+
+<!-- IMPACT STRIP -->
+<div class="impact-strip">
+  <div class="impact-inner">
+    <div class="impact-stat"><div class="impact-n">2007</div><div class="impact-l">Founded in Baghdad</div></div>
+    <div class="impact-stat"><div class="impact-n">210+</div><div class="impact-l">LTE Sites Deployed</div></div>
+    <div class="impact-stat"><div class="impact-n">6+</div><div class="impact-l">Business Divisions</div></div>
+    <div class="impact-stat"><div class="impact-n">17yr</div><div class="impact-l">Iraq Market Presence</div></div>
+    <div class="impact-stat"><div class="impact-n">3×</div><div class="impact-l">ISO Certified</div></div>
+    <div class="impact-stat"><div class="impact-n">8+</div><div class="impact-l">International Partners</div></div>
+  </div>
+</div>
+
+<!-- STORY -->
+<section style="background:var(--dark)">
+  <div class="wrap">
+    <div class="story-grid">
+      <div class="story-img reveal-l">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80" alt="TAC Group Baghdad headquarters"/>
+        <div class="story-img-ov"></div>
+        <div class="story-floater">
+          <div class="sf-n">2007</div>
+          <div class="sf-l">Founded · Baghdad, Iraq</div>
+        </div>
+      </div>
+      <div class="story-content reveal-r">
+        <div class="s-tag">Our Story</div>
+        <h2 class="s-title">Tareeq Al-<em class="gold italic">Ahmadi</em> Group</h2>
+        <p class="story-lead">"We didn't just grow with Iraq's infrastructure sector — we helped build it."</p>
+        <div class="story-body">
+          <p>Tareeq Al-Ahmadi Group (TAC) was founded in Baghdad in 2007, in the early years of Iraq's infrastructure reconstruction era. What began as a telecommunications engineering company quickly evolved into a multi-sector group as Iraq's development demands grew.</p>
+          <p>Today, TAC operates six specialised divisions — Telecom, Energy, Security, Engineering, Signal & Systems, and Consultancy — serving Iraq's leading mobile operators, oil companies, government ministries, and international contractors.</p>
+          <p>Our competitive edge is simple: we combine international technology partnerships with deep, on-the-ground Iraq expertise. We understand the regulatory landscape, the logistics realities, and the relationship networks that determine success in this market.</p>
+        </div>
+        <div class="story-pillars">
+          <div class="pillar">
+            <div class="pi">🏗️</div>
+            <h4>Turnkey Delivery</h4>
+            <p>Design through commissioning — one accountable partner</p>
+          </div>
+          <div class="pillar">
+            <div class="pi">🤝</div>
+            <h4>Local Intelligence</h4>
+            <p>17 years of Iraq market relationships and regulatory knowledge</p>
+          </div>
+          <div class="pillar">
+            <div class="pi">🌐</div>
+            <h4>Global Standards</h4>
+            <p>Nokia, ThreeSixty, CNPC — international-grade execution</p>
+          </div>
+          <div class="pillar">
+            <div class="pi">📋</div>
+            <h4>ISO Certified</h4>
+            <p>9001 · 14001 · 45001 — quality, environment, safety</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section style="background:var(--dark2)">
+  <div class="wrap">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start">
+      <div>
+        <div class="s-tag reveal">Our Journey</div>
+        <h2 class="s-title reveal">17 Years of <em class="gold italic">Milestones</em></h2>
+        <p class="s-sub reveal" style="margin-bottom:48px">From a single telecom contract to a six-division infrastructure group — the TAC story in numbers.</p>
+        <div class="timeline-wrap">
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2007</div>
+            <div class="tl-title">TAC Founded in Baghdad</div>
+            <div class="tl-desc">Established as a telecom engineering company to serve Iraq's growing network operators during the post-2003 reconstruction era.</div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2008–2010</div>
+            <div class="tl-title">Early Telecom Contracts</div>
+            <div class="tl-desc">Secured initial contracts with Iraqi mobile operators for BTS installation, maintenance, and civil works across Baghdad Governorate.</div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2011</div>
+            <div class="tl-title">Halfaya Oil Field — CNPC</div>
+            <div class="tl-desc">First major oil & gas sector contract. Civil works at Halfaya Oil Field, Amara, under China National Petroleum Corporation — establishing TAC's multi-sector credentials.</div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2014</div>
+            <div class="tl-title">Nokia Partnership Established</div>
+            <div class="tl-desc">Became a certified Nokia Network Services Delivery (NSD) partner — opening the door to large-scale LTE rollout projects across Iraq.</div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2018–2021</div>
+            <div class="tl-title">Zain Iraq LTE Rollout</div>
+            <div class="tl-desc">Deployed 210+ LTE base stations across Baghdad and southern governorates for Zain Iraq. Achieved 30% network coverage improvement — the group's flagship telecom project.</div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2020</div>
+            <div class="tl-title">ISO Triple Certification</div>
+            <div class="tl-desc">Achieved ISO 9001 (Quality), ISO 14001 (Environment), and ISO 45001 (Health & Safety) — confirming international-standard operations.</div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2022</div>
+            <div class="tl-title">TAC Energy — Solar Tower Launch</div>
+            <div class="tl-desc">Strategic partnership with ThreeSixty Solar (USA) to deploy patented vertical-axis solar tower technology across Iraq and the Middle East.</div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2025</div>
+            <div class="tl-title">Six Divisions, Expanding Portfolio</div>
+            <div class="tl-desc">TAC now operates across Telecom, Energy, Security, Engineering, Signal & Systems, and Consultancy — with active projects across multiple Iraqi governorates.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: image -->
+      <div style="position:sticky;top:120px" class="reveal-r">
+        <div style="border-radius:var(--radius-lg);overflow:hidden;height:600px;position:relative">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&q=80" alt="Infrastructure growth" style="filter:brightness(.7) saturate(.7)"/>
+          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.8) 0%,transparent 60%)"></div>
+          <div style="position:absolute;bottom:28px;left:28px;right:28px">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div style="background:rgba(0,0,0,.8);backdrop-filter:blur(12px);border:1px solid var(--gold-border);border-radius:12px;padding:16px;text-align:center">
+                <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--gold)">2007</div>
+                <div style="font-size:11px;color:var(--gray2);text-transform:uppercase;letter-spacing:1px;margin-top:4px">Founded</div>
+              </div>
+              <div style="background:rgba(0,0,0,.8);backdrop-filter:blur(12px);border:1px solid var(--gold-border);border-radius:12px;padding:16px;text-align:center">
+                <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--gold)">2025</div>
+                <div style="font-size:11px;color:var(--gray2);text-transform:uppercase;letter-spacing:1px;margin-top:4px">Present</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section style="background:var(--dark)">
+  <div class="wrap center">
+    <div class="s-tag">What Drives Us</div>
+    <h2 class="s-title">Our Core <em class="gold italic">Values</em></h2>
+    <p class="s-sub" style="margin-bottom:48px">The principles that guide every project, every partnership, and every decision at TAC Group.</p>
+    <div class="values-grid">
+      <div class="val-card reveal">
+        <div class="val-icon">🎯</div>
+        <h3>Precision</h3>
+        <p>We plan rigorously and execute meticulously. Every cable run, foundation pour, and commissioning test meets the specification — first time.</p>
+      </div>
+      <div class="val-card reveal">
+        <div class="val-icon">🤝</div>
+        <h3>Partnership</h3>
+        <p>Our best projects come from long-term relationships. We invest in understanding clients' goals, not just their contracts.</p>
+      </div>
+      <div class="val-card reveal">
+        <div class="val-icon">🌿</div>
+        <h3>Sustainability</h3>
+        <p>From solar towers to ISO 14001 operations, we embed environmental responsibility into every business unit.</p>
+      </div>
+      <div class="val-card reveal">
+        <div class="val-icon">🛡️</div>
+        <h3>Safety First</h3>
+        <p>ISO 45001 certified. Zero tolerance for shortcuts on site — our teams and communities depend on it.</p>
+      </div>
+      <div class="val-card reveal">
+        <div class="val-icon">⚡</div>
+        <h3>Agility</h3>
+        <p>Iraq demands flexibility. We adapt to shifting ground conditions, regulations, and client needs without losing momentum.</p>
+      </div>
+      <div class="val-card reveal">
+        <div class="val-icon">🏆</div>
+        <h3>Excellence</h3>
+        <p>We measure ourselves against international benchmarks. Nokia-certified, ISO-registered, Fortune-500-partnered — the proof is in the accreditations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section style="background:var(--dark2)">
+  <div class="wrap">
+    <div class="s-tag center" style="justify-content:center">Leadership</div>
+    <h2 class="s-title center" style="text-align:center">The Team Behind <em class="gold italic">TAC</em></h2>
+    <p class="s-sub center" style="margin:0 auto 48px">Senior leadership with decades of combined experience in Iraq's telecom, energy, and engineering sectors.</p>
+    <div class="team-grid">
+
+      <!-- Dr. Ammar -->
+      <div class="team-card reveal">
+        <div class="team-photo">
+          <img src="Dr Ammar.jpeg" alt="Dr. Eng. Ammar Ahmed Al-Saedi"/>
+          <div class="team-photo-ov"></div>
+        </div>
+        <div class="team-info">
+          <h3>Dr. Eng. Ammar Ahmed Al-Saedi</h3>
+          <div class="role">Founder &amp; CEO</div>
+          <p class="bio">Leads TAC Group's strategic direction with over 17 years of experience in Iraq's telecom and infrastructure sectors. Champions international partnerships, business growth, and technical excellence across all six divisions.</p>
+          <div class="team-contacts">
+            <a href="tel:+9647809190299" class="tc">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+              +964 780 919 0299
+            </a>
+            <a href="mailto:ammar.alsaedi@tac-telecom.net" class="tc">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              ammar.alsaedi@tac-telecom.net
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dr. Aqeel -->
+      <div class="team-card reveal">
+        <div class="team-photo">
+          <img src="Dr Aqeel.jpeg" alt="Dr. Aqeel" style="object-position:center top"/>
+          <div class="team-photo-ov"></div>
+        </div>
+        <div class="team-info">
+          <h3>Dr. Eng. Aqeel Nafea Al-Alousy</h3>
+          <div class="role">Business Development Manager</div>
+          <p class="bio">Leads TAC's business development strategy, international partner negotiations, and new market opportunities across the MENA region.</p>
+          <div class="team-contacts">
+            <a href="tel:+9647800115898" class="tc">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+              +964 780 011 5898
+            </a>
+            <a href="mailto:aqeel.n@tac-telecom.net" class="tc">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              aqeel.n@tac-telecom.net
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Raad Yahya Faleh -->
+      <div class="team-card reveal">
+        <div class="team-photo">
+          <img src="Raad Yahya Faleh.jpeg" alt="Raad Yahya Faleh" style="width:100%;height:100%;object-fit:cover;object-position:center top"/>
+          <div class="team-photo-ov"></div>
+        </div>
+        <div class="team-info">
+          <h3>Raad Yahya Faleh</h3>
+          <div class="role">Operations Manager</div>
+          <p class="bio">Oversees day-to-day project delivery across all TAC divisions. Coordinates field teams, supply chains, and subcontractors to ensure on-time, on-spec execution.</p>
+          <div class="team-contacts">
+            <a href="tel:+9647860072170" class="tc">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+              +964 786 007 217
+            </a>
+            <a href="mailto:raad.yahya@tac-telecom.net" class="tc">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              raad.yahya@tac-telecom.net
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Waleed -->
+      <div class="team-card reveal">
+        <div class="team-photo">
+          <img src="Waleed Khalid Al-Samirrae.jpeg" alt="Waleed Khalid Al-Samirrae" style="width:100%;height:100%;object-fit:cover;object-position:center top"/>
+          <div class="team-photo-ov"></div>
+        </div>
+        <div class="team-info">
+          <h3>Waleed Khalid Al-Samirrae</h3>
+          <div class="role">Account Manager</div>
+          <p class="bio">Manages client relationships and key account growth. Waleed serves as the primary point of contact for TAC's major operator and contractor clients.</p>
+          <div class="team-contacts">
+            <a href="tel:+9647809196002" class="tc">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+              +964 780 919 6002
+            </a>
+            <a href="mailto:waleed.k@tac-telecom.net" class="tc">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              waleed.k@tac-telecom.net
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ISO CERTIFICATIONS -->
+<section style="background:var(--dark)">
+  <div class="wrap center">
+    <div class="s-tag">Certifications</div>
+    <h2 class="s-title">International <em class="gold italic">Standards</em></h2>
+    <p class="s-sub" style="margin:0 auto 48px">TAC holds three ISO certifications — evidence of our commitment to quality, environmental responsibility, and workplace safety.</p>
+    <div class="cert-grid">
+      <div class="cert-card reveal">
+        <div class="cert-emblem">ISO</div>
+        <h3>ISO 9001</h3>
+        <p>Quality Management Systems — ensuring consistent, high-quality project delivery across all TAC operations and subcontractor networks.</p>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-emblem">ISO</div>
+        <h3>ISO 14001</h3>
+        <p>Environmental Management Systems — minimising the environmental impact of our projects across Iraq's diverse ecosystems and urban environments.</p>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-emblem">ISO</div>
+        <h3>ISO 45001</h3>
+        <p>Occupational Health & Safety — protecting our field teams and subcontractors with rigorous safety protocols across every project site.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="cta-banner-inner reveal">
+    <div class="s-tag" style="justify-content:center">Get in Touch</div>
+    <h2>Let's Build <em class="italic gold">Together</em></h2>
+    <p>Whether you're a global vendor entering Iraq or a local company scaling up — TAC has the expertise and the network to make it happen.</p>
+    <div class="cta-btns">
+      <a href="contact.html" class="btn-gold">Contact Our Team ↗</a>
+      <a href="services.html" class="btn-ghost">Explore Services</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="f-logo-wrap">
+        <div class="f-logo">
+          <div class="f-mark">TAC</div>
+          <div class="f-text"><div class="t1">TAC Group</div><div class="t2">Est. 2007</div></div>
+        </div>
+        <p class="f-tagline">Iraq's leading infrastructure group — telecom, energy, security, and engineering.</p>
+        <div class="f-iso">
+          <span class="iso-p">ISO 9001</span>
+          <span class="iso-p">ISO 14001</span>
+          <span class="iso-p">ISO 45001</span>
+        </div>
+      </div>
+      <div class="f-cols">
+        <div class="f-col">
+          <h5>Company</h5>
+          <a href="about.html">About TAC</a>
+          <a href="projects.html">Projects</a>
+          <a href="partners.html">Partners</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="f-col">
+          <h5>Services</h5>
+          <a href="services.html#telecom">Telecommunications</a>
+          <a href="services.html#energy">Energy Solutions</a>
+          <a href="services.html#security">Security Systems</a>
+          <a href="services.html#engineering">Civil Engineering</a>
+          <a href="services.html#signal">Signal & Systems</a>
+          <a href="services.html#consultancy">Consultancy</a>
+        </div>
+        <div class="f-col">
+          <h5>Contact</h5>
+          <p>Baghdad, Iraq — Karrada</p>
+          <a href="tel:+9647809190299">+964 780 919 0299</a>
+          <a href="mailto:ammar.alsaedi@tac-telecom.net">ammar.alsaedi@tac-telecom.net</a>
+          <a href="mailto:aqeel.n@tac-telecom.net">aqeel.n@tac-telecom.net</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Tareeq Al-Ahmadi Group. All rights reserved.</p>
+      <p>Baghdad · Basra · Amara · Iraq</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<button id="wa-btn" onclick="window.open('https://wa.me/9647809190299','_blank')" title="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</button>
+
+<script>
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40);
+});
+function toggleMob(){
+  const m=document.getElementById('mob-nav');
+  m.style.display=m.style.display==='flex'?'none':'flex';
+}
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

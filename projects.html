@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Projects — TAC Group</title>
+<link rel="stylesheet" href="style.css"/>
+<style>
+/* ── Projects page specific ── */
+.proj-filter{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:48px}
+.filt-btn{font-size:12px;font-weight:700;color:var(--gray);background:var(--dark3);border:1px solid var(--glass-border);padding:8px 18px;border-radius:8px;cursor:pointer;transition:all .2s;letter-spacing:.5px}
+.filt-btn:hover,.filt-btn.active{color:var(--gold);border-color:var(--gold-border);background:var(--gold-glass)}
+
+/* Featured project hero cards */
+.proj-hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;margin-bottom:24px}
+.proj-hero-card{position:relative;border-radius:var(--radius-lg);overflow:hidden;cursor:pointer}
+.proj-hero-card .img-wrap{width:100%;height:100%}
+.proj-hero-card.tall{height:560px}
+.proj-hero-card.short{height:264px}
+.proj-hero-card img{transition:transform .5s}
+.proj-hero-card:hover img{transform:scale(1.04)}
+.proj-hero-card .ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.2) 60%,transparent 100%)}
+.proj-hero-card .info{position:absolute;bottom:0;left:0;right:0;padding:28px}
+.proj-hero-card .proj-tag{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.proj-hero-card h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;line-height:1.2;margin-bottom:8px}
+.proj-hero-card p{font-size:13px;color:var(--gray2);line-height:1.5}
+.proj-hero-card .meta-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.meta-chip{font-size:11px;font-weight:600;color:var(--gold);background:rgba(0,0,0,.6);backdrop-filter:blur(8px);border:1px solid var(--gold-border);padding:4px 12px;border-radius:6px}
+
+/* Right column stacked */
+.proj-right-col{display:flex;flex-direction:column;gap:24px}
+
+/* Full case study sections */
+.case-section{padding:80px 5%;border-bottom:1px solid rgba(255,255,255,.04)}
+.case-section:nth-child(odd){background:var(--dark)}
+.case-section:nth-child(even){background:var(--dark2)}
+.case-inner{max-width:1200px;margin:0 auto}
+.case-header{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start;margin-bottom:48px}
+.case-header .client-logo{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--gold);background:var(--gold-glass);border:1px solid var(--gold-border);padding:12px 24px;border-radius:12px;white-space:nowrap;text-align:center}
+.case-header .client-logo small{display:block;font-size:10px;color:var(--gray);font-family:'Inter',sans-serif;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-top:4px}
+.case-body{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.case-img{border-radius:var(--radius-lg);overflow:hidden;height:380px;position:relative}
+.case-img img{filter:brightness(.85)}
+.case-img .img-badge{position:absolute;top:20px;right:20px;background:rgba(0,0,0,.8);backdrop-filter:blur(12px);border:1px solid var(--gold-border);padding:10px 16px;border-radius:10px;text-align:center}
+.case-img .img-badge .bn{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--gold)}
+.case-img .img-badge .bl{font-size:10px;color:var(--gray2);text-transform:uppercase;letter-spacing:1px}
+.case-detail{}
+.case-quote{font-family:'Playfair Display',serif;font-size:18px;font-style:italic;color:var(--gold3);line-height:1.6;margin:16px 0 24px;padding-left:18px;border-left:3px solid var(--gold)}
+.case-text{font-size:15px;color:var(--gray2);line-height:1.9;margin-bottom:28px}
+.case-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+.cm{background:var(--dark3);border:1px solid var(--glass-border);border-radius:var(--radius);padding:16px;text-align:center;transition:border-color .2s}
+.cm:hover{border-color:var(--gold-border)}
+.cm .cn{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:var(--gold)}
+.cm .cl{font-size:11px;color:var(--gray);margin-top:4px;line-height:1.4}
+.case-facts{display:flex;flex-direction:column;gap:10px}
+.fact-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.fact-row:last-child{border-bottom:none}
+.fact-row .fk{font-size:12px;color:var(--gray);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.fact-row .fv{font-size:13px;color:var(--gold3);font-weight:700}
+
+/* Stats bar */
+.proj-stats-bar{background:var(--dark2);border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04);padding:48px 5%}
+.proj-stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0;text-align:center}
+.ps-item{padding:20px;position:relative}
+.ps-item+.ps-item::before{content:'';position:absolute;left:0;top:20%;height:60%;width:1px;background:rgba(255,255,255,.07)}
+.ps-n{font-family:'Playfair Display',serif;font-size:42px;font-weight:900;color:var(--gold)}
+.ps-l{font-size:12px;color:var(--gray);text-transform:uppercase;letter-spacing:1.2px;margin-top:6px}
+
+@media(max-width:900px){
+  .proj-hero-grid{grid-template-columns:1fr}
+  .proj-hero-card.tall,.proj-hero-card.short{height:280px}
+  .proj-right-col{gap:16px}
+  .case-body{grid-template-columns:1fr;gap:32px}
+  .case-metrics{grid-template-columns:repeat(3,1fr)}
+  .proj-stats-inner{grid-template-columns:repeat(2,1fr)}
+  .case-header{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .case-metrics{grid-template-columns:repeat(2,1fr)}
+  .proj-stats-inner{grid-template-columns:repeat(2,1fr)}
+  .case-section{padding:56px 5%}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-mark">TAC</div>
+    <div class="nav-text"><div class="t1">TAC Group</div><div class="t2">Est. 2007 · Baghdad</div></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="projects.html" class="active">Projects</a></li>
+    <li><a href="partners.html">Partners</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <div class="hamburger" id="ham" onclick="toggleMob()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-nav" id="mob-nav">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="projects.html" class="active">Projects</a>
+  <a href="partners.html">Partners</a>
+  <a href="contact.html">Contact Us</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-bg"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&q=80" alt=""/></div>
+  <div class="page-hero-ov"></div>
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>›</span><span>Projects</span></div>
+    <h1>Proof in <em>Numbers</em></h1>
+    <p>Three landmark projects that shaped Iraq's infrastructure — in telecom, oil & gas, and clean energy.</p>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="proj-stats-bar">
+  <div class="proj-stats-inner">
+    <div class="ps-item reveal">
+      <div class="ps-n">210+</div>
+      <div class="ps-l">LTE Sites Deployed</div>
+    </div>
+    <div class="ps-item reveal">
+      <div class="ps-n">30%</div>
+      <div class="ps-l">Coverage Improvement</div>
+    </div>
+    <div class="ps-item reveal">
+      <div class="ps-n">90%</div>
+      <div class="ps-l">Land Saving (Solar)</div>
+    </div>
+    <div class="ps-item reveal">
+      <div class="ps-n">17yr</div>
+      <div class="ps-l">Track Record in Iraq</div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURED GRID -->
+<div class="wrap">
+  <div class="s-tag">Featured Work</div>
+  <h2 class="s-title">Landmark <em class="gold italic">Projects</em></h2>
+  <p class="s-sub" style="margin-bottom:40px">From Baghdad's urban LTE grid to the oil fields of Amara — each project tells a story of precision delivery.</p>
+
+  <div class="proj-hero-grid reveal">
+    <!-- Main card: Zain LTE -->
+    <div class="proj-hero-card tall">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80" alt="Zain LTE Network Deployment"/></div>
+      <div class="ov"></div>
+      <div class="info">
+        <div class="proj-tag">Telecommunications · 2020</div>
+        <h3>Zain Iraq — LTE Network Rollout</h3>
+        <p>210+ base stations across Baghdad and southern Iraq. Nokia-certified delivery. 30% coverage uplift.</p>
+        <div class="meta-chips">
+          <span class="meta-chip">210 Sites</span>
+          <span class="meta-chip">Nokia Partner</span>
+          <span class="meta-chip">30% Coverage</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right stacked -->
+    <div class="proj-right-col">
+      <div class="proj-hero-card short">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900&q=80" alt="Halfaya Oil Field"/></div>
+        <div class="ov"></div>
+        <div class="info">
+          <div class="proj-tag">Oil & Gas Engineering · 2011</div>
+          <h3>Halfaya Oil Field — Civil Works</h3>
+          <p>Civil infrastructure for CNPC's flagship Iraq oil development project in Amara.</p>
+          <div class="meta-chips">
+            <span class="meta-chip">CNPC</span>
+            <span class="meta-chip">Amara</span>
+          </div>
+        </div>
+      </div>
+      <div class="proj-hero-card short">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=900&q=80" alt="Solar Tower Energy"/></div>
+        <div class="ov"></div>
+        <div class="info">
+          <div class="proj-tag">Clean Energy · Ongoing</div>
+          <h3>Solar Tower Deployments</h3>
+          <p>Patented vertical-axis solar towers. 90% less land. Zero-emission power for remote sites.</p>
+          <div class="meta-chips">
+            <span class="meta-chip">ThreeSixty Solar</span>
+            <span class="meta-chip">260+ Patents</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CASE STUDY 1: ZAIN LTE -->
+<section class="case-section" id="zain">
+  <div class="case-inner">
+    <div class="case-header reveal">
+      <div>
+        <div class="s-tag">Case Study 01</div>
+        <h2 class="s-title">Zain Iraq — LTE <em class="gold italic">Rollout</em></h2>
+      </div>
+      <div class="client-logo">
+        ZAIN IRAQ
+        <small>Client · 2018–2021</small>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="case-img reveal-l">
+        <img src="https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?w=900&q=80" alt="Telecom tower network"/>
+        <div class="img-badge">
+          <div class="bn">210+</div>
+          <div class="bl">Sites</div>
+        </div>
+      </div>
+      <div class="case-detail reveal-r">
+        <p class="case-quote">"TAC delivered one of Iraq's largest single-operator LTE rollouts — on time, to spec, across some of the country's most challenging terrain."</p>
+        <p class="case-text">As a Nokia Network Services Delivery (NSD) certified partner, TAC managed the end-to-end deployment of Zain Iraq's 4G LTE expansion across Baghdad Governorate and key southern cities. The project spanned multi-vendor integration, civil foundation works, Nokia radio unit installation, microwave backhaul commissioning, and end-to-end drive testing validation.</p>
+        <p class="case-text">TAC's local expertise enabled site acquisition, landlord negotiations, and municipal permitting to proceed in parallel — a critical advantage in Iraq's regulatory environment. The project delivered a measurable 30% improvement in Zain's population coverage metric across the deployment zones.</p>
+        <div class="case-metrics">
+          <div class="cm">
+            <div class="cn">210+</div>
+            <div class="cl">LTE base stations commissioned</div>
+          </div>
+          <div class="cm">
+            <div class="cn">30%</div>
+            <div class="cl">Network coverage increase achieved</div>
+          </div>
+          <div class="cm">
+            <div class="cn">3yr</div>
+            <div class="cl">Project duration with O&M continuity</div>
+          </div>
+        </div>
+        <div class="case-facts">
+          <div class="fact-row"><span class="fk">Client</span><span class="fv">Zain Iraq Telecommunications</span></div>
+          <div class="fact-row"><span class="fk">Technology Partner</span><span class="fv">Nokia (NSD Certified)</span></div>
+          <div class="fact-row"><span class="fk">Geography</span><span class="fv">Baghdad + Southern Governorates</span></div>
+          <div class="fact-row"><span class="fk">Scope</span><span class="fv">LTE RAN, Civil Works, MW Backhaul, Drive Test</span></div>
+          <div class="fact-row"><span class="fk">Year</span><span class="fv">2018 – 2021</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY 2: HALFAYA -->
+<section class="case-section" id="halfaya">
+  <div class="case-inner">
+    <div class="case-header reveal">
+      <div>
+        <div class="s-tag">Case Study 02</div>
+        <h2 class="s-title">Halfaya Oil Field — <em class="gold italic">Civil Works</em></h2>
+      </div>
+      <div class="client-logo">
+        CNPC / HALFAYA
+        <small>Client · 2011</small>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="case-img reveal-l">
+        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900&q=80" alt="Oil field engineering"/>
+        <div class="img-badge">
+          <div class="bn">2011</div>
+          <div class="bl">First Contract</div>
+        </div>
+      </div>
+      <div class="case-detail reveal-r">
+        <p class="case-quote">"Delivering critical civil infrastructure at one of Iraq's most strategically important oil fields — a testament to TAC's heavy engineering capability."</p>
+        <p class="case-text">In 2011, TAC secured a landmark civil engineering contract at the Halfaya Oil Field in Amara Governorate — operated by China National Petroleum Corporation (CNPC) as part of Iraq's post-2003 oil sector reconstruction. The project encompassed civil foundation works, access road construction, equipment shelter installation, and site preparation for upstream oil infrastructure.</p>
+        <p class="case-text">Working within CNPC's strict HSE framework and international engineering standards, TAC mobilised local teams capable of operating in the remote conditions of southern Iraq's marshland territory. The project established TAC's credentials in the oil & gas sector and opened the door to subsequent infrastructure contracts.</p>
+        <div class="case-metrics">
+          <div class="cm">
+            <div class="cn">CNPC</div>
+            <div class="cl">China National Petroleum Corp — operator</div>
+          </div>
+          <div class="cm">
+            <div class="cn">Amara</div>
+            <div class="cl">Maysan Governorate, southern Iraq</div>
+          </div>
+          <div class="cm">
+            <div class="cn">2011</div>
+            <div class="cl">First oil & gas sector contract</div>
+          </div>
+        </div>
+        <div class="case-facts">
+          <div class="fact-row"><span class="fk">Client</span><span class="fv">CNPC — Halfaya Petroleum Company</span></div>
+          <div class="fact-row"><span class="fk">Location</span><span class="fv">Halfaya, Maysan Governorate, Iraq</span></div>
+          <div class="fact-row"><span class="fk">Scope</span><span class="fv">Civil Works, Access Roads, Equipment Shelters</span></div>
+          <div class="fact-row"><span class="fk">Standard</span><span class="fv">CNPC HSE Framework, International Specs</span></div>
+          <div class="fact-row"><span class="fk">Year</span><span class="fv">2011</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY 3: SOLAR TOWERS -->
+<section class="case-section" id="solar">
+  <div class="case-inner">
+    <div class="case-header reveal">
+      <div>
+        <div class="s-tag">Case Study 03</div>
+        <h2 class="s-title">Solar Tower <em class="gold italic">Deployments</em></h2>
+      </div>
+      <div class="client-logo">
+        ThreeSixty Solar
+        <small>Technology Partner · Ongoing</small>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="case-img reveal-l">
+        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=900&q=80" alt="Solar energy towers"/>
+        <div class="img-badge">
+          <div class="bn">90%</div>
+          <div class="bl">Less Land</div>
+        </div>
+      </div>
+      <div class="case-detail reveal-r">
+        <p class="case-quote">"Iraq's flat terrain and abundant sun make it ideal for solar towers — and TAC is the exclusive deployment partner bringing this patented technology to market."</p>
+        <p class="case-text">TAC has partnered with ThreeSixty Solar (USA) to introduce patented vertical-axis solar tower technology to Iraq and the broader Middle East region. Unlike conventional flat-panel ground-mount arrays, solar towers use only 10% of the land area while generating power from all sun angles simultaneously — a critical advantage for Iraqi operators seeking to deploy clean energy at telecom towers and remote industrial sites.</p>
+        <p class="case-text">ThreeSixty Solar holds over 260 granted patents globally and has pioneered the solar tower concept that TAC now deploys across Iraq. The technology is supplied through TAC's partnership with Fellow Energy Group — a Fortune 500 company (Turkey) with ¥7 billion in annual revenue and Bloomberg Tier 1 PV supplier status for 8 consecutive years.</p>
+        <div class="case-metrics">
+          <div class="cm">
+            <div class="cn">90%</div>
+            <div class="cl">Land saving vs. ground mount</div>
+          </div>
+          <div class="cm">
+            <div class="cn">260+</div>
+            <div class="cl">Patents held by ThreeSixty Solar</div>
+          </div>
+          <div class="cm">
+            <div class="cn">¥7B</div>
+            <div class="cl">Fellow Energy Group annual revenue</div>
+          </div>
+        </div>
+        <div class="case-facts">
+          <div class="fact-row"><span class="fk">Technology Partner</span><span class="fv">ThreeSixty Solar (USA)</span></div>
+          <div class="fact-row"><span class="fk">Supply Chain</span><span class="fv">Fellow Energy Group (Fortune 500, Turkey)</span></div>
+          <div class="fact-row"><span class="fk">Key Advantage</span><span class="fv">Vertical-axis, all-angle sun capture</span></div>
+          <div class="fact-row"><span class="fk">Land Use</span><span class="fv">90% reduction vs. conventional arrays</span></div>
+          <div class="fact-row"><span class="fk">Status</span><span class="fv">Active deployment across Iraq (Ongoing)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="cta-banner-inner reveal">
+    <div class="s-tag" style="justify-content:center">Work With Us</div>
+    <h2>Your Project Could Be <em class="italic gold">Next</em></h2>
+    <p>Whether it's a telecom rollout, energy system, or civil engineering contract — our team is ready to scope it.</p>
+    <div class="cta-btns">
+      <a href="contact.html" class="btn-gold">Start the Conversation ↗</a>
+      <a href="services.html" class="btn-ghost">Our Services</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="f-logo-wrap">
+        <div class="f-logo">
+          <div class="f-mark">TAC</div>
+          <div class="f-text"><div class="t1">TAC Group</div><div class="t2">Est. 2007</div></div>
+        </div>
+        <p class="f-tagline">Iraq's leading infrastructure group — telecom, energy, security, and engineering.</p>
+        <div class="f-iso">
+          <span class="iso-p">ISO 9001</span>
+          <span class="iso-p">ISO 14001</span>
+          <span class="iso-p">ISO 45001</span>
+        </div>
+      </div>
+      <div class="f-cols">
+        <div class="f-col">
+          <h5>Company</h5>
+          <a href="about.html">About TAC</a>
+          <a href="projects.html">Projects</a>
+          <a href="partners.html">Partners</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="f-col">
+          <h5>Services</h5>
+          <a href="services.html#telecom">Telecommunications</a>
+          <a href="services.html#energy">Energy Solutions</a>
+          <a href="services.html#security">Security Systems</a>
+          <a href="services.html#engineering">Civil Engineering</a>
+          <a href="services.html#signal">Signal & Systems</a>
+          <a href="services.html#consultancy">Consultancy</a>
+        </div>
+        <div class="f-col">
+          <h5>Contact</h5>
+          <p>Baghdad, Iraq — Karrada</p>
+          <a href="tel:+9647809190299">+964 780 919 0299</a>
+          <a href="mailto:ammar.alsaedi@tac-telecom.net">ammar.alsaedi@tac-telecom.net</a>
+          <a href="mailto:aqeel.n@tac-telecom.net">aqeel.n@tac-telecom.net</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Tareeq Al-Ahmadi Group. All rights reserved.</p>
+      <p>Baghdad · Basra · Amara · Iraq</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<button id="wa-btn" onclick="window.open('https://wa.me/9647809190299','_blank')" title="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</button>
+
+<script>
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40);
+});
+function toggleMob(){
+  const m=document.getElementById('mob-nav');
+  m.style.display=m.style.display==='flex'?'none':'flex';
+}
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
