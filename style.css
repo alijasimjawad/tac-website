@@ -162,9 +162,51 @@ footer{background:var(--dark2);border-top:1px solid rgba(255,255,255,.05);paddin
   .impact-inner{grid-template-columns:repeat(3,1fr)}
   .nav-links{display:none}
   .hamburger{display:flex}
+  .footer-top{flex-direction:column;gap:28px}
+  .f-cols{gap:28px}
 }
+
 @media(max-width:600px){
+  /* Nav */
+  #nav{padding:0 4%}
+  .nav-mark{width:36px;height:36px;font-size:13px}
+  .nav-text .t1{font-size:13px}
+  .nav-text .t2{font-size:9px}
+
+  /* Page hero */
+  .page-hero{padding:110px 4% 52px}
+  .page-hero-inner h1{font-size:clamp(28px,8vw,42px)}
+  .page-hero-inner p{font-size:15px}
+
+  /* Layout */
+  .wrap{padding:52px 4%}
+  .wrap-sm{padding:40px 4%}
+  .s-title{font-size:clamp(24px,7vw,36px)}
+  .s-sub{font-size:15px}
+
+  /* Impact strip */
   .impact-inner{grid-template-columns:repeat(2,1fr)}
-  .wrap{padding:60px 5%}
-  .page-hero{padding:120px 5% 60px}
+  .impact-n{font-size:26px}
+  .impact-l{font-size:10px}
+
+  /* Buttons */
+  .btn-gold,.btn-ghost,.btn-outline-gold{padding:12px 22px;font-size:13px}
+  .cta-btns{flex-direction:column;align-items:center}
+
+  /* CTA banner */
+  .cta-banner{padding:52px 4%}
+  .cta-banner h2{font-size:clamp(22px,7vw,34px)}
+  .cta-banner p{font-size:15px}
+
+  /* Footer */
+  .footer-top{flex-direction:column;gap:24px}
+  .f-cols{flex-direction:column;gap:20px}
+  .footer-bottom{flex-direction:column;text-align:center;gap:8px}
+
+  /* WhatsApp button */
+  #wa-btn{width:50px;height:50px;bottom:20px;right:20px}
+  #wa-btn svg{width:22px;height:22px}
+
+  /* Cards */
+  .card:hover{transform:none}
 }
